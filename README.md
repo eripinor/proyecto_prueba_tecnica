@@ -1,135 +1,212 @@
-# ⚡ Análisis del sistema eléctrico español
+# Análisis del sistema eléctrico español
 
-### Prueba técnica: **Análisis de demanda eléctrica, meteorología y generación energética en España**
+**Prueba técnica · Analista de datos · Erika Pinel Ortega**
 
-Proyecto de análisis de datos desarrollado con Python, Pandas y SQLite.
+*Python · Pandas · SQL · SQLite · Jupyter Notebook · Matplotlib*
+
+![Generación solar fotovoltaica](imagenes/portada_electricidad.jpg)
 
 ---
 
-## 📌 Sobre el proyecto
+## Resumen
 
-Este proyecto aborda el análisis de datos del sistema eléctrico español mediante el uso de Python, Pandas y SQL. El objetivo es explorar los datos, identificar patrones y tendencias, responder a las preguntas planteadas en la prueba técnica y comunicar los resultados de forma comprensible.
+Esta prueba técnica aborda el análisis del sistema eléctrico español a partir de datos de demanda eléctrica, generación y variables meteorológicas, utilizando Pandas para el tratamiento y análisis de datos y SQL para realizar consultas sobre una base de datos.
 
-El análisis se centra en la demanda eléctrica, su relación con variables meteorológicas y la evolución de la generación fotovoltaica.
+Entre los resultados obtenidos, se identificaron **115 días con una demanda superior a 800 GWh**, se observó un aumento de la participación de la generación fotovoltaica durante los años analizados y se comparó el número de días con precipitaciones entre seis ciudades.
 
-## 🎯 Objetivos
+El análisis permite identificar patrones y diferencias en los datos, aunque los resultados correspondientes a 2026 deben interpretarse con cautela, ya que el periodo podría no estar completo. Asimismo, las coincidencias observadas entre variables no permiten establecer relaciones causales.
 
-- Analizar la demanda eléctrica y su comportamiento a lo largo del tiempo.
-- Comparar la demanda entre días laborables y días de descanso.
-- Identificar máximos y mínimos de demanda mensual.
-- Explorar la relación entre temperatura y demanda eléctrica.
-- Analizar la evolución de la generación solar fotovoltaica.
-- Utilizar SQL para consultar y organizar información almacenada en SQLite.
-- Interpretar los resultados y reconocer las limitaciones del análisis.
+## Resultados
 
-## 🛠️ Herramientas
+### PARTE A · Análisis con Pandas
 
-| Herramienta | Uso |
-|---|---|
-| Python | Lenguaje de programación |
-| Pandas | Manipulación y análisis de datos |
-| SQLite | Consulta de bases de datos |
-| SQL | Extracción y agregación de información |
-| Jupyter Notebook | Desarrollo y documentación del análisis |
-| Git | Control de versiones |
+#### A1 · Días con demanda superior a 800 GWh
 
-## 📌 Resumen de resultados
+Se identificaron **115 días** en los que la demanda eléctrica superó los 800 GWh.
 
-- Se identificaron **115 días** con una demanda eléctrica superior a 800 GWh.
-- Los cinco días con temperaturas medias más elevadas registraron una demanda superior a la media general del conjunto de datos.
-- La participación de la generación solar fotovoltaica aumentó durante el periodo analizado.
-- Bilbao registró el mayor número de días con precipitaciones iguales o superiores a 1 mm entre las ciudades analizadas.
+| Año | Número de días |
+|---|---:|
+| 2023 | 16 |
+| 2024 | 10 |
+| 2025 | 25 |
+| 2026 | 64 |
+| **Total** | **115** |
 
-## 📊 Resultados principales
+El mayor número de días por encima de este umbral se registra en 2026, aunque este periodo podría no contener datos de todo el año.
 
-### Demanda eléctrica
+#### A2 · Demanda media en días laborables y de descanso
 
-- Se identificaron **115 días** con una demanda superior a 800 GWh.
-- Se analizaron las diferencias entre días laborables y días de descanso.
-- Se identificaron los meses con mayor y menor demanda media.
+Se comparó la demanda media anual entre días laborables y días de descanso. También se calculó el porcentaje de disminución de la demanda en los días de descanso.
 
-### Temperatura y demanda
+El análisis permite observar las diferencias en el comportamiento de la demanda según el tipo de día. Los cálculos y resultados detallados se presentan en el notebook.
 
-- Los cinco días con temperaturas medias más elevadas presentan una demanda superior a la media general de la base de datos.
-- Este comportamiento podría estar relacionado con el aumento del uso de sistemas de refrigeración, aunque el análisis no permite establecer causalidad.
+#### A3 · Demanda media mensual
 
-### Generación solar fotovoltaica
+Se calcularon las medias de demanda por mes y año para identificar los valores extremos del periodo analizado.
 
-| Año | Generación fotovoltaica | % sobre generación total |
+| Resultado | Mes y año | Demanda media |
+|---|---|---:|
+| Máximo | Julio de 2026 | 814,83 GWh |
+| Mínimo | Abril de 2023 | 610,56 GWh |
+
+### PARTE B · Consultas SQL
+
+#### B1 · Temperatura y demanda eléctrica
+
+Se consultaron los cinco días con las temperaturas medias nacionales más elevadas y se comparó la demanda registrada en esas fechas con la demanda media general de la base de datos.
+
+**Demanda media general: 693,18 GWh**
+
+| Fecha | Temperatura media | Demanda |
 |---|---:|---:|
-| 2023 | 37,45 TWh | 14,21 % |
-| 2024 | 44,60 TWh | 16,99 % |
-| 2025 | 50,29 TWh | 18,46 % |
-| 2026 | 55,41 TWh | 22,40 % |
+| 16/08/2025 | 31,81 °C | 712,44 GWh |
+| 17/08/2025 | 31,79 °C | 698,79 GWh |
+| 23/08/2023 | 31,61 °C | 805,11 GWh |
+| 11/08/2025 | 31,49 °C | 770,15 GWh |
+| 29/06/2025 | 31,43 °C | 707,45 GWh |
+
+Los cinco días seleccionados registraron una demanda superior a la media general. Este comportamiento podría estar relacionado con las necesidades de refrigeración, aunque los resultados no permiten establecer una relación causal.
+
+#### B2 · Generación solar fotovoltaica
+
+Se analizó la generación fotovoltaica anual, expresada en TWh, y su participación respecto a la generación eléctrica total.
+
+| Año | Generación (TWh) | Participación |
+|---|---:|---:|
+| 2023 | 37,45 | 14,21 % |
+| 2024 | 44,60 | 16,99 % |
+| 2025 | 50,29 | 18,46 % |
+| 2026* | 55,41 | 22,40 % |
 
 ![Evolución de la generación solar fotovoltaica](imagenes/generacion_fotovoltaica.png)
 
-Los resultados muestran un aumento de la participación de la generación fotovoltaica en el conjunto de la generación eléctrica durante el periodo analizado. Los datos de 2026 deben interpretarse con cautela, ya que el año podría no estar completo.
+Se observa un incremento de la generación fotovoltaica y de su participación en la generación total durante el periodo analizado.
 
-### Precipitaciones
+*2026 podría ser un periodo incompleto.*
 
-Se analizaron los días con precipitaciones iguales o superiores a 1 mm en cada ciudad.
+#### B3 · Días de lluvia por ciudad
 
-- **Bilbao:** 611 días.
-- **Barcelona:** 350 días.
-- **Madrid:** 305 días.
-- **Zaragoza:** 269 días.
-- **Sevilla:** 239 días.
-- **Valencia:** 218 días.
+Se contabilizaron los días en los que se registró una precipitación igual o superior a 1 mm, agrupando los resultados por ciudad.
+
+| Ciudad | Días de lluvia |
+|---|---:|
+| Bilbao | 611 |
+| Barcelona | 350 |
+| Madrid | 305 |
+| Zaragoza | 269 |
+| Sevilla | 239 |
+| Valencia | 218 |
 
 ![Días de lluvia por ciudad](imagenes/dias_lluvia_ciudades.png)
 
-Bilbao registra el mayor número de días de lluvia y Valencia el menor entre las ciudades analizadas.
+Bilbao registra el mayor número de días de lluvia entre las ciudades analizadas, mientras que Valencia presenta el menor valor.
 
-## 📚 Metodología
+## Parte C
 
-El trabajo se organiza en tres bloques:
+La parte C, correspondiente al análisis mediante Excel/Power BI, no se ha desarrollado.
 
-**Análisis con Pandas**
+### PARTE D · Interpretación y resultado
 
+#### D1 · Decisión
+
+Durante el análisis decidí utilizar SQL para consultar y relacionar los datos meteorológicos con la demanda eléctrica. Esto me permitió obtener los días con temperaturas más elevadas y comparar sus valores de demanda con la media general. Separar las consultas de los análisis realizados con Pandas me permitió trabajar con cada herramienta de forma organizada y responder a las preguntas planteadas.
+
+#### D2 · Resultado
+
+La generación solar fotovoltaica ha aumentado su participación en el sistema eléctrico español durante el periodo analizado. En 2023 representaba el 14,21 % de la generación total, mientras que en 2026 alcanzaba el 22,40 % de los datos disponibles. Esto refleja un aumento de su peso en la generación eléctrica, aunque los datos de 2026 podrían no corresponder a un año completo.
+
+#### D3 · Limitaciones
+
+Una de las limitaciones del análisis es que los datos de 2026 podrían no abarcar el año completo, por lo que las comparaciones anuales deben interpretarse con cautela. Además, observar que los días más calurosos presentan una demanda superior a la media no permite establecer una relación causal. Sería necesario incorporar más variables y realizar un análisis más específico para comprobar esa relación.
+
+#### D4 · Uso de inteligencia artificialcisión
+
+Se ha utilizado inteligencia artificial como apoyo durante el desarrollo del proyecto para resolver dudas sobre código, consultas SQL, organización del análisis y documentación. Los resultados obtenidos se han contrastado con las salidas de las consultas, los datos y las comprobaciones realizadas en el notebook, utilizando la IA como herramienta de apoyo y no como sustituto del análisis.
+
+## Datos utilizados
+
+El análisis se ha realizado a partir de los archivos proporcionados para la prueba técnica y los archivos de origen conservados en el proyecto.
+
+| Archivo | Descripción |
+|---|---|
+| `datos/crudo/` | Carpeta que contiene los archivos originales de origen. |
+| `electricidad_para_panel.xlsx` | Archivo utilizado para el análisis de demanda eléctrica con Pandas. |
+| `electricidad.db` | Base de datos SQLite utilizada para las consultas SQL sobre demanda, generación y variables meteorológicas. |
+
+## Metodología y herramientas
+
+**Python y Pandas**
 - Filtrado de datos.
 - Agrupaciones por año.
 - Cálculo de medias.
-- Comparación de periodos.
+- Comparación de tipos de día.
 - Análisis mensual.
 
-**Consultas SQL**
+**SQL y SQLite**
+- Consultas sobre datos meteorológicos.
+- Comparación entre temperatura y demanda.
+- Análisis de generación fotovoltaica.
+- Agregación de precipitaciones por ciudad.
 
-- Consulta de datos meteorológicos.
-- Análisis de demanda y temperatura.
-- Agregación de generación eléctrica.
-- Análisis de precipitaciones por ciudad.
+**Visualización**
+- Matplotlib.
+- Gráficos de evolución anual y comparación entre ciudades.
 
-**Interpretación**
+**Entorno de trabajo**
+- Jupyter Notebook.
+- Visual Studio Code.
 
-- Justificación de decisiones analíticas.
-- Comunicación de resultados.
-- Limitaciones del análisis.
-- Documentación del uso de inteligencia artificial.
+## Cómo ejecutar el proyecto
 
-## 📁 Fuente de datos
+Clonar el repositorio:
 
-El análisis se ha realizado a partir de los archivos de datos proporcionados para la prueba técnica:
+```bash
+git clone https://github.com/eripinor/proyecto_prueba_tecnica.git
+cd proyecto_prueba_tecnica
+```
 
-- `electricidad_para_panel.xlsx`: archivo Excel utilizado para el análisis de demanda eléctrica con Pandas.
-- `electricidad.db`: base de datos SQLite utilizada para las consultas SQL sobre demanda, generación eléctrica y variables meteorológicas.
+Crear un entorno virtual:
 
-Los datos se han utilizado con fines formativos y analíticos, dentro del contexto de la prueba técnica.
+```bash
+python -m venv .venv
+```
 
-## ⚠️ Limitaciones
+Activar el entorno virtual en Windows:
 
-- El periodo de 2026 podría no contener datos de todo el año.
-- La relación entre temperatura y demanda no implica causalidad.
-- Los resultados dependen de la información disponible en los datasets.
+```bash
+.venv\\Scripts\\activate
+```
 
-## 📂 Estructura del proyecto
+Instalar las dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+Abrir `prueba_tecnica.ipynb` en Jupyter Notebook o Visual Studio Code y ejecutar las celdas en orden.
+
+## Documentación
+
+- [Presentación de la prueba técnica](documentacion/presentacion_prueba_tecnica.pptx) — resumen visual del análisis, herramientas, resultados e interpretaciones.
+- [Enunciado de la prueba](documentacion/enunciado_prueba.pdf) — documento de referencia con los requisitos de la prueba, si está autorizado compartirlo.
+
+## Estructura del repositorio
 
 ```text
 proyecto_prueba_tecnica/
 │
+├── imagenes/
+│   ├── dias_lluvia_ciudades.png
+│   └── generacion_fotovoltaica.png
+│
 ├── datos/
+│   ├── crudo/
 │   ├── electricidad_para_panel.xlsx
 │   └── electricidad.db
+│
+├── documentacion/
+│   ├── presentacion_prueba_tecnica.pdf
+│   └── enunciado_prueba.pdf
 │
 ├── prueba_tecnica.ipynb
 ├── requirements.txt
@@ -137,21 +214,17 @@ proyecto_prueba_tecnica/
 └── .gitignore
 ```
 
-## 🚀 Instalación de dependencias:
+- `imagenes/`: gráficos incluidos en la documentación.
+- `datos/`: archivos utilizados para el análisis y datos originales.
+- `datos/crudo/`: archivos originales de origen.
+- `documentacion/`: presentación y enunciado de la prueba.
+- `prueba_tecnica.ipynb`: notebook con el análisis y los resultados.
+- `requirements.txt`: dependencias del proyecto.
+- `.gitignore`: archivos excluidos del repositorio.
 
-```bash
-pip install -r requirements.txt
-```
+## Autoría
 
-## 📝 Conclusión
+**Erika Pinel Ortega**
 
-Este proyecto permite aplicar técnicas de análisis de datos para explorar el comportamiento de la demanda eléctrica y la evolución de diferentes fuentes de generación energética.
-
-El trabajo combina extracción de información mediante SQL, manipulación de datos con Pandas y comunicación de resultados, priorizando la reproducibilidad, la interpretación y la comprensión de las operaciones realizadas.
-
-## 👤 Autoría
-
-Erika Pinel Ortega 👽
-
-- GitHub: [@eripinor](https://github.com/eripinor)
-- LinkedIn: [erika-pinel](https://www.linkedin.com/in/erika-pinel/)
+- [GitHub](https://github.com/eripinor)
+- [LinkedIn](https://www.linkedin.com/in/erika-pinel/)
