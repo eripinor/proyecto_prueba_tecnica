@@ -2,7 +2,7 @@
 
 **Prueba técnica · Analista de datos · Erika Pinel Ortega**
 
-*Python · Pandas · SQL · SQLite · Jupyter Notebook · Matplotlib*
+*Python | Pandas | SQL | SQLite | Jupyter Notebook | Matplotlib*
 
 ![Generación solar fotovoltaica](imagenes/portada_electricidad.jpg)
 
@@ -12,9 +12,9 @@
 
 Esta prueba técnica aborda el análisis del sistema eléctrico español a partir de datos de demanda eléctrica, generación y variables meteorológicas, utilizando Pandas para el tratamiento y análisis de datos y SQL para realizar consultas sobre una base de datos.
 
-Entre los resultados obtenidos, se identificaron **115 días con una demanda superior a 800 GWh**, se observó un aumento de la participación de la generación fotovoltaica durante los años analizados y se comparó el número de días con precipitaciones entre seis ciudades.
+Entre los resultados obtenidos, se han identificado **115 días con una demanda superior a 800 GWh**, se observa un aumento de la participación de la generación fotovoltaica durante los años analizados y se ha comparado el número de días con precipitaciones entre seis ciudades.
 
-El análisis permite identificar patrones y diferencias en los datos, aunque los resultados correspondientes a 2026 deben interpretarse con cautela, ya que el periodo podría no estar completo. Asimismo, las coincidencias observadas entre variables no permiten establecer relaciones causales.
+El análisis permite identificar patrones y diferencias en los datos, aunque los resultados correspondientes a 2026 deben interpretarse con cuidado, ya que el periodo no está completo.
 
 ## Resultados
 
@@ -103,7 +103,7 @@ Bilbao registra el mayor número de días de lluvia entre las ciudades analizada
 
 ## Parte C
 
-La parte C, correspondiente al análisis mediante Excel/Power BI, no se ha desarrollado.
+La parte C, correspondiente al análisis mediante Excel/Power BI, no se ha desarrollado en este proyecto.
 
 ### PARTE D · Interpretación y resultado
 
