@@ -4,7 +4,7 @@
 
 *Python | Pandas | SQL | SQLite | Jupyter Notebook | Matplotlib*
 
-![Generación solar fotovoltaica](imagenes/portada_electricidad.jpg)
+![Análisis del sistema eléctrico español](imagenes/portada_electricidad.png)
 
 ---
 
@@ -86,7 +86,6 @@ Se analizó la generación fotovoltaica anual, expresada en TWh, y su participac
 ![Evolución de la generación solar fotovoltaica](imagenes/generacion_fotovoltaica.png)
 
 La participación de la generación fotovoltaica aumentó del 14,21 % en 2023 al 18,46 % en 2025. Los datos de 2026 alcanzan el 22,40 %, pero corresponden únicamente al periodo comprendido hasta el 15 de noviembre.
-
 
 #### B3 · Días de lluvia por ciudad
 
