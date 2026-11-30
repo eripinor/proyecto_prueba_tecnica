@@ -10,11 +10,11 @@
 
 ## Resumen
 
-Esta prueba técnica aborda el análisis del sistema eléctrico español a partir de datos de demanda eléctrica, generación y variables meteorológicas, utilizando Pandas para el tratamiento y análisis de datos y SQL para realizar consultas sobre una base de datos.
+Esta prueba técnica analiza el sistema eléctrico español a partir de datos de demanda eléctrica, generación y variables meteorológicas, utilizando Pandas para el tratamiento y análisis de datos y SQL para consultar una base de datos.
 
-Entre los resultados obtenidos, se han identificado **115 días con una demanda superior a 800 GWh**, se observa un aumento de la participación de la generación fotovoltaica durante los años analizados y se ha comparado el número de días con precipitaciones entre seis ciudades.
+Entre los principales resultados, se identificaron **115 días con una demanda superior a 800 GWh**. También se observó que la demanda media fue entre un **13,6 % y un 14,4 % inferior en los días de descanso** respecto a los laborables. En el análisis de temperatura, solo uno de los cinco días más calurosos superó los 800 GWh de demanda. Por otra parte, la participación de la generación fotovoltaica aumentó del 14,21 % en 2023 al 18,46 % en 2025.
 
-El análisis permite identificar patrones y diferencias en los datos, aunque los resultados correspondientes a 2026 deben interpretarse con cuidado, ya que el periodo no está completo.
+Los datos de 2026 muestran una participación fotovoltaica del 22,40 %, pero la serie únicamente llega al **15 de noviembre de 2026**. Por tanto, este resultado no es directamente comparable con los años completos.
 
 ## Resultados
 
@@ -36,9 +36,16 @@ El mayor número de días por encima de este umbral se registra en 2026, aunque 
 
 #### A2 · Demanda media en días laborables y de descanso
 
-Se comparó la demanda media anual entre días laborables y días de descanso. También se calculó el porcentaje de disminución de la demanda en los días de descanso.
+| Año | Laborables (GWh) | Descanso (GWh) | Reducción en descanso |
+|---|---:|---:|---:|
+| 2023 | 707,72 | 605,50 | 14,4 % |
+| 2024 | 710,06 | 612,02 | 13,8 % |
+| 2025 | 732,49 | 633,23 | 13,6 % |
+| 2026* | 749,86 | 643,03 | 14,2 % |
 
-El análisis permite observar las diferencias en el comportamiento de la demanda según el tipo de día. Los cálculos y resultados detallados se presentan en el notebook.
+La demanda media fue inferior en los días de descanso en todos los años analizados.
+
+*2026 contiene datos hasta el 15 de noviembre.*
 
 #### A3 · Demanda media mensual
 
@@ -53,19 +60,17 @@ Se calcularon las medias de demanda por mes y año para identificar los valores 
 
 #### B1 · Temperatura y demanda eléctrica
 
-Se consultaron los cinco días con las temperaturas medias nacionales más elevadas y se comparó la demanda registrada en esas fechas con la demanda media general de la base de datos.
+De los cinco días con temperaturas medias más elevadas, solo uno superó los 800 GWh de demanda: el 23/08/2023, con 805,1 GWh.
 
-**Demanda media general: 693,18 GWh**
+Tres de los cinco días coincidieron con el fin de semana y cuatro fueron en agosto. Al comparar los resultados, vemos que los días más calurosos no fueron necesariamente los de mayor demanda.
 
-| Fecha | Temperatura media | Demanda |
-|---|---:|---:|
-| 16/08/2025 | 31,81 °C | 712,44 GWh |
-| 17/08/2025 | 31,79 °C | 698,79 GWh |
-| 23/08/2023 | 31,61 °C | 805,11 GWh |
-| 11/08/2025 | 31,49 °C | 770,15 GWh |
-| 29/06/2025 | 31,43 °C | 707,45 GWh |
-
-Los cinco días seleccionados registraron una demanda superior a la media general. Este comportamiento podría estar relacionado con las necesidades de refrigeración, aunque los resultados no permiten establecer una relación causal.
+| Fecha | Tipo de día | Temperatura media | Demanda |
+|---|---|---:|---:|
+| 16/08/2025 | Sábado | 31,81 °C | 712,4 GWh |
+| 17/08/2025 | Domingo | 31,79 °C | 698,8 GWh |
+| 23/08/2023 | Laborable | 31,61 °C | 805,1 GWh |
+| 11/08/2025 | Laborable | 31,49 °C | 770,2 GWh |
+| 29/06/2025 | Domingo | 31,43 °C | 707,5 GWh |
 
 #### B2 · Generación solar fotovoltaica
 
@@ -76,13 +81,12 @@ Se analizó la generación fotovoltaica anual, expresada en TWh, y su participac
 | 2023 | 37,45 | 14,21 % |
 | 2024 | 44,60 | 16,99 % |
 | 2025 | 50,29 | 18,46 % |
-| 2026* | 55,41 | 22,40 % |
+| 2026* | 55,41 TWh | 22,40 % |
 
 ![Evolución de la generación solar fotovoltaica](imagenes/generacion_fotovoltaica.png)
 
-Se observa un incremento de la generación fotovoltaica y de su participación en la generación total durante el periodo analizado.
+La participación de la generación fotovoltaica aumentó del 14,21 % en 2023 al 18,46 % en 2025. Los datos de 2026 alcanzan el 22,40 %, pero corresponden únicamente al periodo comprendido hasta el 15 de noviembre.
 
-*2026 podría ser un periodo incompleto.*
 
 #### B3 · Días de lluvia por ciudad
 
@@ -117,11 +121,13 @@ La generación solar fotovoltaica ha aumentado su participación en el sistema e
 
 #### D3 · Limitaciones
 
-Una de las limitaciones del análisis es que los datos de 2026 podrían no abarcar el año completo, por lo que las comparaciones anuales deben interpretarse con cautela. Además, observar que los días más calurosos presentan una demanda superior a la media no permite establecer una relación causal. Sería necesario incorporar más variables y realizar un análisis más específico para comprobar esa relación.
+En el análisis utilizamos una temperatura media nacional diaria, por lo que no podemos observar las diferencias entre regiones ni los cambios de demanda a lo largo del día. Con más tiempo, compararía la demanda con las temperaturas de distintas ciudades y estudiaría el consumo por horas.
 
-#### D4 · Uso de inteligencia artificialcisión
+#### D4 · Uso de inteligencia artificial
 
-Se ha utilizado inteligencia artificial como apoyo durante el desarrollo del proyecto para resolver dudas sobre código, consultas SQL, organización del análisis y documentación. Los resultados obtenidos se han contrastado con las salidas de las consultas, los datos y las comprobaciones realizadas en el notebook, utilizando la IA como herramienta de apoyo y no como sustituto del análisis.
+He utilizado la inteligencia artificial para resolver dudas de Python y SQL, entender errores y organizar la documentación del proyecto. 
+
+Las consultas y el código las ejecuté en mi entorno de trabajo y los resultados los comprobé antes de incorporarlos al análisis.
 
 ## Datos utilizados
 
@@ -187,8 +193,8 @@ Abrir `prueba_tecnica.ipynb` en Jupyter Notebook o Visual Studio Code y ejecutar
 
 ## Documentación
 
-- [Presentación de la prueba técnica](documentacion/presentacion_prueba_tecnica.pptx) — resumen visual del análisis, herramientas, resultados e interpretaciones.
-- [Enunciado de la prueba](documentacion/enunciado_prueba.pdf) — documento de referencia con los requisitos de la prueba, si está autorizado compartirlo.
+- [Presentación de la prueba técnica](documentacion/presentacion_prueba_tecnica.pdf) — resumen visual del análisis, herramientas, resultados e interpretaciones.
+- [Enunciado de la prueba](documentacion/enunciado_prueba.pdf) — documento de referencia con los requisitos de la prueba.
 
 ## Estructura del repositorio
 
