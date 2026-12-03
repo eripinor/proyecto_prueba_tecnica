@@ -10,11 +10,11 @@
 
 ## Resumen
 
-Esta prueba técnica analiza el sistema eléctrico español a partir de datos de demanda eléctrica, generación y variables meteorológicas, utilizando Pandas para el tratamiento y análisis de datos y SQL para consultar una base de datos.
+Esta prueba técnica analiza el sistema eléctrico español a partir de datos de demanda eléctrica, generación y variables meteorológicas, utilizando Pandas para el tratamiento así como análisis de datos y SQL para consultar una base de datos.
 
-Entre los principales resultados, se identificaron **115 días con una demanda superior a 800 GWh**. También se observó que la demanda media fue entre un **13,6 % y un 14,4 % inferior en los días de descanso** respecto a los laborables. En el análisis de temperatura, solo uno de los cinco días más calurosos superó los 800 GWh de demanda. Por otra parte, la participación de la generación fotovoltaica aumentó del 14,21 % en 2023 al 18,46 % en 2025.
+Entre los principales resultados, he podidio ideftificar **115 días con una demanda superior a 800 GWh**. También he podido observar que la demanda media fue entre un **13,6 % y un 14,4 % inferior en los días de descanso** respecto a los laborables. En el análisis de temperatura, solo uno de los cinco días más calurosos superó los 800 GWh de demanda. Por otra parte, la participación de la generación fotovoltaica aumentó del 14,21 % en 2023 al 18,46 % en 2025.
 
-Los datos de 2026 muestran una participación fotovoltaica del 22,40 %, pero la serie únicamente llega al **15 de noviembre de 2026**. Por tanto, este resultado no es directamente comparable con los años completos.
+Los datos de 2026 muestran una participación fotovoltaica del 22,40 %, pero la serie solo llega al **15 de noviembre de 2026**, por lo que este resultado no es directamente comparable con los otros años completos.
 
 ## Resultados
 
@@ -22,7 +22,7 @@ Los datos de 2026 muestran una participación fotovoltaica del 22,40 %, pero la 
 
 #### A1 · Días con demanda superior a 800 GWh
 
-Se identificaron **115 días** en los que la demanda eléctrica superó los 800 GWh.
+Se han identificado **115 días** en los que la demanda eléctrica superó los 800 GWh.
 
 | Año | Número de días |
 |---|---:|
@@ -32,7 +32,7 @@ Se identificaron **115 días** en los que la demanda eléctrica superó los 800 
 | 2026 | 64 |
 | **Total** | **115** |
 
-El mayor número de días por encima de este umbral se registra en 2026, aunque este periodo podría no contener datos de todo el año.
+El mayor número de días por encima de este umbral se registra en 2026, aunque este periodo no está completo (solo hasta el 15 de noviembre).
 
 #### A2 · Demanda media en días laborables y de descanso
 
